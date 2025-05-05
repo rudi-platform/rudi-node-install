@@ -15,7 +15,8 @@
     "commit_up": "export msg='fix:up-libs' && npm run commit:all",
     "push:all": "export branch=${branch:-shared} && export cmd=\"git push origin head:$branch\" && npm run exec:all",
     "pushr:all": "export branch=release && npm run push:all",
-    "pushp:all": "export cmd='../push-rudip.sh' && npm run exec:all",
-    "total:all": "npm run update:all && npm run commit_up && npm run push:all && npm run pushr:all"
+    "pushp:all": "export cmd='source ../push-rudip.sh' && npm run exec:all",
+    "total:all": "npm run update:all && npm run commit_up && npm run push:all && npm run pushr:all",
+    "clean": "rm -fR package-lock.json node_modules */node_modules && npm run install:all"
   }
 }
