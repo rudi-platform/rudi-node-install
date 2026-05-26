@@ -8,15 +8,12 @@
     "rudi-jwtauth"
   ],
   "scripts": {
-    "exec:all": "wkdir=$(pwd); echo \"cmd=$cmd\"; echo; for module in catalog storage manager jwtauth; do cd \"$wkdir/rudi-$module\";echo; echo \"-- [$module] $cmd\"; eval \"$cmd\"; done; cd \"$wkdir\"",
-    "install:all": "export cmd='npm i' && npm run exec:all",
-    "update:all": "export cmd='ncu -u -t minor && npm i' && npm run exec:all",
-    "commit:all": "if [ -z ${msg+x} ]; then echo 'no commit message, aborting'; exit 0; fi && export cmd=\"git add -A; git commit -m $msg\" && npm run exec:all",
-    "commit_up": "export msg='fix:up-libs' && npm run commit:all",
-    "push:all": "export branch=${branch:-shared} && export cmd=\"git push origin head:$branch\" && npm run exec:all",
-    "pushr:all": "export branch=release && npm run push:all",
-    "pushp:all": "export cmd='source ../push-rudip.sh' && npm run exec:all",
-    "total:all": "npm run update:all && npm run commit_up && npm run push:all && npm run pushr:all",
-    "clean": "rm -fR package-lock.json node_modules */node_modules && npm run install:all"
+    "install:all": "npm ci --workspaces --include-workspace-root",
+    "update:all": "npx npm-check-updates -u -t minor && npm install",
+    "run:all": "npm -ws run",
+    "exec:all": "npm -ws exec --",
+    "test:all": "npm -ws run test",
+    "build:all": "npm -ws run build",
+    "clean": "rm -rf node_modules package-lock.json && npm install"
   }
 }
